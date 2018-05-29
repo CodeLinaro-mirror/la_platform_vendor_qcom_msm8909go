@@ -32,11 +32,14 @@
 <resources>
     <!-- The default tiles to display in QuickSettings -->
     <string name="quick_settings_tiles_default" translatable="false">
-        wifi,bt,dnd,flashlight,intent(org.codeaurora.qs.tiles.wificallingtile),rotation,battery,cell,airplane,cast
+        wifi,bt,dnd,flashlight,intent(org.codeaurora.qs.tiles.wificallingtile),rotation,battery,cell,airplane,cast,audioprofiles
     </string>
 
     <!-- Tiles native to System UI. Order should match "quick_settings_tiles_default" -->
     <string name="quick_settings_tiles_stock" translatable="false">
         wifi,cell,battery,dnd,intent(org.codeaurora.qs.tiles.wificallingtile),flashlight,rotation,bt,airplane,location,hotspot,inversion,saver,work,cast,night
     </string>
+
+    <!-- When true,show the AutoBrightness checkbox -->
+    <bool name="config_show_auto_brightness">true</bool>
 </resources>
