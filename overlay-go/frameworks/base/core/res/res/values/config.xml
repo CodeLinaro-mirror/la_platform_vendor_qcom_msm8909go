@@ -36,8 +36,13 @@
        <item>"wlan0"</item>
        <item>"wigig0"</item>
    </string-array>
+   <!-- Boolean indicating whether Hotspot 2.0/Passpoint and ANQP queries is enabled -->
+   <bool translatable="false" name="config_wifi_hotspot2_enabled">true</bool>
+
+   <bool name="config_passpoint_setting_on">true</bool>
 
    <!-- Boolean indicating whether or not wifi firmware debugging is enabled -->
    <bool translatable="false" name="config_wifi_enable_wifi_firmware_debugging">false</bool>
+
 </resources>
 
