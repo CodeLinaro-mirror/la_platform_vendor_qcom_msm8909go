@@ -44,6 +44,8 @@ TARGET_USES_MEDIA_EXTENSIONS := true
 
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
+TARGET_USES_LEGACY_CAMERA_HAL := true
+
 # Camera configuration file. Shared by passthrough/binderized camera HAL
 PRODUCT_PACKAGES += camera.device@1.0-impl
 PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-impl
@@ -102,6 +104,12 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
+
+#
+# system prop for opengles version
+#
+# 196608 is decimal for 0x30000 to report version 3
+ro.opengles.version=196608
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8909/msm8909.mk
@@ -230,7 +238,7 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                     android.hardware.health@1.0-service \
                     libhealthd.msm
 #Supports verity
-PRODUCT_SUPPORTS_VERITY := true
+PRODUCT_SUPPORTS_VERITY := false
 
 # Power
 PRODUCT_PACKAGES += \
