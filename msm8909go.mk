@@ -252,6 +252,8 @@ endif
 
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 
+PRODUCT_PACKAGES += ProfileMgr
+
 # Inherit Go default properties, sets is-low-ram-device flag etc.
 $(call inherit-product, build/target/product/go_defaults.mk)
 
