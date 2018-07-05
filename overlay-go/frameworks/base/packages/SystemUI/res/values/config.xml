@@ -32,11 +32,20 @@
 <resources>
     <!-- The default tiles to display in QuickSettings -->
     <string name="quick_settings_tiles_default" translatable="false">
-        wifi,bt,dnd,flashlight,intent(org.codeaurora.qs.tiles.wificallingtile),rotation,battery,cell,airplane,cast
+        wifi,bt,dnd,flashlight,intent(org.codeaurora.qs.tiles.wificallingtile),rotation,battery,cell,airplane,cast,audioprofiles
     </string>
 
     <!-- Tiles native to System UI. Order should match "quick_settings_tiles_default" -->
     <string name="quick_settings_tiles_stock" translatable="false">
         wifi,cell,battery,dnd,intent(org.codeaurora.qs.tiles.wificallingtile),flashlight,rotation,bt,airplane,location,hotspot,inversion,saver,work,cast,night
     </string>
+
+    <!-- When true,show the AutoBrightness checkbox -->
+    <bool name="config_show_auto_brightness">true</bool>
+
+    <!-- Show voice affordance on Keyguard -->
+    <bool name="config_keyguardShowVoiceAffordance">false</bool>
+
+    <!-- Should "4G" be shown instead of "LTE" when the network is NETWORK_TYPE_LTE? -->
+    <bool name="config_show4GForLTE">false</bool>
 </resources>

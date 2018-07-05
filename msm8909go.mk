@@ -282,3 +282,6 @@ endif
 # Add soft home, back and multitask keys
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
+
+# Add atel property
+PRODUCT_PROPERTY_OVERRIDES += persist.radio.atel.carrier=405854
