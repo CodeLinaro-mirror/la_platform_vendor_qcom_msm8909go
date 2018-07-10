@@ -11,6 +11,3 @@
 #LOCAL_MODULE_PATH  := $(TARGET_OUT_ETC)/wifi
 #include $(BUILD_PREBUILT)
 #include $(call all-makefiles-under,$(LOCAL_PATH))
-
-#Added to include ProfileManger for RJIL
-include vendor/qcom/proprietary/qrdplus/Extension/apps/ProfileManager/Android.mk
