@@ -286,3 +286,7 @@ PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
 # Add atel property
 PRODUCT_PROPERTY_OVERRIDES += persist.radio.atel.carrier=405854
+
+# Add subscription property
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.cne.subscription_aware=0
