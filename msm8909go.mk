@@ -6,6 +6,8 @@ TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
+# Add flag to include QSService
+TARGET_USES_QSSERVICE := true
 ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
