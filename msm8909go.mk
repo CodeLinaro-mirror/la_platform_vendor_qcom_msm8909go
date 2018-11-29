@@ -3,7 +3,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 TARGET_HAS_LOW_RAM := true
 
 TARGET_USES_AOSP_FOR_AUDIO := false
-TARGET_USES_AOSP := true
+TARGET_USES_AOSP := false
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
 TARGET_USES_GRALLOC1 := true
@@ -86,7 +86,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapmaxfree=8m \
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.sdm.support_writeback=0
+    vendor.display.support_writeback=0
+
 
 $(call inherit-product, device/qcom/common/common.mk)
 
@@ -103,6 +104,8 @@ endif
 
 DEVICE_MANIFEST_FILE := device/qcom/msm8909go/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    device/qcom/common/vendor_framework_compatibility_matrix.xml
 
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 
@@ -158,6 +161,10 @@ PRODUCT_PACKAGES += libsubsystem_control
 PRODUCT_PACKAGES += libSubSystemShutdown
 
 PRODUCT_PACKAGES += wcnss_service
+
+#FDE support
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8909go/init.qti.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qti.qseecomd.sh
 
 #wlan driver
 PRODUCT_COPY_FILES += \
@@ -286,3 +293,5 @@ SDM660_DISABLE_MODULE := true
 # Enable extra vendor libs
 ENABLE_EXTRA_VENDOR_LIBS := true
 PRODUCT_PACKAGES += vendor-extra-libs
+
+TARGET_MOUNT_POINTS_SYMLINKS := false
