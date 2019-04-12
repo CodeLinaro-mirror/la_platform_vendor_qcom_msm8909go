@@ -227,7 +227,6 @@ PRODUCT_LOCALES := en_US
 PRODUCT_COPY_FILES += \
     device/qcom/msm8909go/sensors/hals.conf:vendor/etc/sensors/hals.conf
 
-
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
@@ -287,6 +286,12 @@ ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
 else
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=0
+endif
+
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8909go/soc_matrix_keypad_0.kl:system/usr/keylayout/soc_matrix_keypad_0.kl \
+    device/qcom/msm8909go/soc_matrix_keypad_0.idc:system/usr/idc/soc_matrix_keypad_0.idc
 endif
 
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
