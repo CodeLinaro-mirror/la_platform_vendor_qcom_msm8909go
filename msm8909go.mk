@@ -278,6 +278,15 @@ PRODUCT_PACKAGES += update_engine \
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
 
+ifneq ($(wildcard vendor/google/gafp),)
+TARGET_SUPPORTS_FEATURE_PHONE := true
+endif
+
 # Add soft home, back and multitask keys
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
+else
+PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=0
+endif
+
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
