@@ -290,6 +290,7 @@ endif
 
 ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_COPY_FILES += \
+    device/qcom/msm8909go/qpnp_pon.kl:system/usr/keylayout/qpnp_pon.kl \
     device/qcom/msm8909go/soc_matrix_keypad_0.kl:system/usr/keylayout/soc_matrix_keypad_0.kl \
     device/qcom/msm8909go/soc_matrix_keypad_0.idc:system/usr/idc/soc_matrix_keypad_0.idc
 endif
