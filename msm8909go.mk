@@ -23,6 +23,10 @@ endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
 
+ifneq ($(wildcard vendor/google/gafp),)
+TARGET_SUPPORTS_FEATURE_PHONE := true
+endif
+
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
@@ -76,11 +80,18 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.cne.override.memlimit=1
 
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+$(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
+PRODUCT_PROPERTY_OVERRIDES += \
+       dalvik.vm.usejit=false \
+       dalvik.vm.usejitprofiles=false
+else
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=8m \
        dalvik.vm.heaptargetutilization=0.75 \
-       dalvik.vm.heapmaxfree=8m \
+       dalvik.vm.heapmaxfree=8m
+endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.sdm.support_writeback=0
@@ -275,10 +286,6 @@ PRODUCT_PACKAGES += update_engine \
                     android.hardware.boot@1.0-service
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
-endif
-
-ifneq ($(wildcard vendor/google/gafp),)
-TARGET_SUPPORTS_FEATURE_PHONE := true
 endif
 
 # Add soft home, back and multitask keys
