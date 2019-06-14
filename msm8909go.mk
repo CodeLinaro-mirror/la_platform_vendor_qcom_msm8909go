@@ -23,6 +23,10 @@ endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
 
+ifneq ($(wildcard vendor/google/gafp),)
+TARGET_SUPPORTS_FEATURE_PHONE := true
+endif
+
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
@@ -78,11 +82,18 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.cne.override.memlimit=1
 
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+$(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
+PRODUCT_PROPERTY_OVERRIDES += \
+       dalvik.vm.usejit=false \
+       dalvik.vm.usejitprofiles=false
+else
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=8m \
        dalvik.vm.heaptargetutilization=0.75 \
-       dalvik.vm.heapmaxfree=8m \
+       dalvik.vm.heapmaxfree=8m
+endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.sdm.support_writeback=0
@@ -235,7 +246,6 @@ PRODUCT_LOCALES := en_US
 PRODUCT_COPY_FILES += \
     device/qcom/msm8909go/sensors/hals.conf:vendor/etc/sensors/hals.conf
 
-
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
@@ -287,5 +297,17 @@ PRODUCT_PACKAGES_DEBUG += bootctl
 endif
 
 # Add soft home, back and multitask keys
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
+else
+PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=0
+endif
+
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+PRODUCT_COPY_FILES += \
+    device/qcom/msm8909go/qpnp_pon.kl:system/usr/keylayout/qpnp_pon.kl \
+    device/qcom/msm8909go/soc_matrix_keypad_0.kl:system/usr/keylayout/soc_matrix_keypad_0.kl \
+    device/qcom/msm8909go/soc_matrix_keypad_0.idc:system/usr/idc/soc_matrix_keypad_0.idc
+endif
+
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
