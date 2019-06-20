@@ -144,6 +144,9 @@ on charger
 on boot
     start rmt_storage
     insmod /system/lib/modules/adsprpc.ko
+    insmod /vendor/lib/modules/snd-soc-fs16xx.ko
+    insmod /vendor/lib/modules/snd-soc-tfa98xx.ko
+    insmod /vendor/lib/modules/snd-soc-smartpa.ko
 
 service wcnss-service /system/vendor/bin/wcnss_service
     class main
