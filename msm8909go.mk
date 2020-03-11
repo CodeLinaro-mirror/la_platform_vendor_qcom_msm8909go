@@ -249,6 +249,9 @@ PRODUCT_LOCALES := en_US
 PRODUCT_COPY_FILES += \
     device/qcom/msm8909go/sensors/hals.conf:vendor/etc/sensors/hals.conf
 
+# Enable telephony ims feature
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
