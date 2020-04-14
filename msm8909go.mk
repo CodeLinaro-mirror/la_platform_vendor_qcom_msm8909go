@@ -1,6 +1,7 @@
 ALLOW_MISSING_DEPENDENCIES := true
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
+WLAN_TARGET_HAS_LOW_RAM := true
 
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
@@ -59,6 +60,7 @@ ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 PRODUCT_COPY_FILES += device/qcom/msm8909go/media/media_profiles_8909.xml:system/etc/media_profiles.xml \
                       device/qcom/msm8909go/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+                      device/qcom/msm8909go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
 endif
