@@ -2,7 +2,8 @@ ALLOW_MISSING_DEPENDENCIES := true
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
 
-TARGET_USES_AOSP_FOR_AUDIO := false
+TARGET_USES_IMS := true
+TARGET_USES_AOSP_FOR_AUDIO := true
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
@@ -17,9 +18,19 @@ TARGET_NOT_SUPPORT_VULKAN :=true
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-TARGET_USES_NQ_NFC := true
+TARGET_USES_NQ_NFC := false
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
+endif
+
+ifneq ($(wildcard kernel/msm-3.18),)
+    TARGET_KERNEL_VERSION := 3.18
+    $(warning "Build with 3.18 kernel.")
+else ifneq ($(wildcard kernel/msm-4.9),)
+    TARGET_KERNEL_VERSION := 4.9
+    $(warning "Build with 4.9 kernel")
+else
+    $(warning "Unknown kernel")
 endif
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
@@ -110,9 +121,10 @@ PRODUCT_PACKAGES += libGLES_android
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8909/msm8909.mk
+USE_CUSTOM_AUDIO_POLICY := 0
+USE_LIB_PROCESS_GROUP := true
 
-
-PRODUCT_BOOT_JARS += tcmiface
+#PRODUCT_BOOT_JARS += tcmiface
 #PRODUCT_BOOT_JARS += qcmediaplayer
 
 # QTI extended functionality of android telephony.
@@ -121,7 +133,7 @@ PRODUCT_PACKAGES += telephony-ext
 PRODUCT_BOOT_JARS += telephony-ext
 
 ifneq ($(strip $(QCPATH)),)
-PRODUCT_BOOT_JARS += oem-services
+#PRODUCT_BOOT_JARS += oem-services
 #PRODUCT_BOOT_JARS += com.qti.dpmframework
 #PRODUCT_BOOT_JARS += dpmapi
 #PRODUCT_BOOT_JARS += com.qti.location.sdk
@@ -290,11 +302,35 @@ PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
 SDM660_DISABLE_MODULE := true
+TARGET_MOUNT_POINTS_SYMLINKS := false
 
-# Enable extra vendor libs
-ENABLE_EXTRA_VENDOR_LIBS := true
-PRODUCT_PACKAGES += vendor-extra-libs
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+PRODUCT_HOST_PACKAGES += \
+        AWBTestApp
+endif
 
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+    # Enable vndk-sp Libraries
+    PRODUCT_PACKAGES += vndk_package
+    PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
+    TARGET_USES_MKE2FS := true
+    #$(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+endif
+
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+    # Enable extra vendor libs
+    ENABLE_EXTRA_VENDOR_LIBS := true
+    #PRODUCT_PACKAGES += vendor-extra-libs
+    $(call inherit-product, build/make/target/product/product_launched_with_o_mr1.mk)
+endif
+
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+
+# For bringup
+WLAN_BRINGUP_NEW_SP := true
+DISP_BRINGUP_NEW_SP := true
+CAM_BRINGUP_NEW_SP := true
+SEC_USERSPACE_BRINGUP_NEW_SP := true
 
 ###################################################################################
 # This is the End of target.mk file.

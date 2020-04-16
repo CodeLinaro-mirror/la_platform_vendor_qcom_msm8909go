@@ -35,6 +35,8 @@ rpm.mbn                 /dev/block/bootdevice/by-name/rpm
 emmc_appsboot.mbn       /dev/block/bootdevice/by-name/aboot
 hyp.mbn                 /dev/block/bootdevice/by-name/hyp
 
+dtbo.img                /dev/block/bootdevice/by-name/dtbo
+
 # filename + .bak       backup partition
 
 sbl1.mbn.bak            /dev/block/bootdevice/by-name/sbl1bak
