@@ -132,10 +132,30 @@ on charger
    chmod 0664 /sys/class/power_supply/bms/voltage_ocv
    start vm_bms
    start qcom-post-boot
+   setprop sys.usb.configfs 1
 
 on boot
     start rmt_storage
-    insmod /system/lib/modules/adsprpc.ko
+    insmod /system/lib/modules/audio_q6_notifier.ko
+    insmod /system/lib/modules/audio_apr.ko
+    insmod /system/lib/modules/audio_adsp_loader.ko
+    write /sys/kernel/boot_adsp/boot 1
+    insmod /system/lib/modules/audio_q6.ko
+    insmod /system/lib/modules/audio_wcd_core.ko
+    insmod /system/lib/modules/audio_wcd9xxx.ko
+    insmod /system/lib/modules/audio_mbhc.ko
+    insmod /system/lib/modules/audio_stub.ko
+    insmod /system/lib/modules/audio_platform.ko
+    insmod /system/lib/modules/audio_digital_cdc.ko
+    insmod /system/lib/modules/audio_analog_cdc.ko
+    insmod /system/lib/modules/audio_machine_int_msm8909.ko
+
+# USB configuration
+    setprop vendor.usb.rndis.func.name "rndis"
+    setprop vendor.usb.rmnet.func.name "rmnet_bam"
+    setprop vendor.usb.rmnet.inst.name "rmnet_bam_dmux"
+    setprop vendor.usb.dpl.inst.name "dpl_bam_dmux"
+    setprop sys.usb.configfs 1
 
 service wcnss-service /system/vendor/bin/wcnss_service
     class main
