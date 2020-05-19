@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2014, The Linux Foundation. All rights reserved.
+# Copyright (c) 2013-2014, 2020, The Linux Foundation. All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -30,6 +30,7 @@
 import init.carrier.rc
 
 on early-init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules audio_apr audio_adsp_loader audio_q6_notifier audio_q6 audio_platform audio_wcd9xxx audio_wcd_core audio_mbhc audio_stub audio_digital_cdc audio_analog_cdc audio_machine_int_msm8909
     mkdir /system 0777 root root
     symlink /data/tombstones /tombstones
 
@@ -136,19 +137,7 @@ on charger
 
 on boot
     start rmt_storage
-    insmod /system/lib/modules/audio_q6_notifier.ko
-    insmod /system/lib/modules/audio_apr.ko
-    insmod /system/lib/modules/audio_adsp_loader.ko
-    write /sys/kernel/boot_adsp/boot 1
-    insmod /system/lib/modules/audio_q6.ko
-    insmod /system/lib/modules/audio_wcd_core.ko
-    insmod /system/lib/modules/audio_wcd9xxx.ko
-    insmod /system/lib/modules/audio_mbhc.ko
-    insmod /system/lib/modules/audio_stub.ko
-    insmod /system/lib/modules/audio_platform.ko
-    insmod /system/lib/modules/audio_digital_cdc.ko
-    insmod /system/lib/modules/audio_analog_cdc.ko
-    insmod /system/lib/modules/audio_machine_int_msm8909.ko
+    insmod /system/lib/modules/adsprpc.ko
 
 # USB configuration
     setprop vendor.usb.rndis.func.name "rndis"

@@ -33,6 +33,10 @@ else
     $(warning "Unknown kernel")
 endif
 
+# Kernel modules install path
+KERNEL_MODULES_INSTALL := dlkm
+KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
+
 TARGET_ROARING_LIONUS := true
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
