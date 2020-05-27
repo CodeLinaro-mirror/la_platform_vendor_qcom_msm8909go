@@ -111,6 +111,7 @@ BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 
 ifeq ($(AUDIO_FEATURE_ENABLED_DLKM),true)
 BOARD_VENDOR_KERNEL_MODULES := \
+    $(KERNEL_MODULES_OUT)/pronto_wlan.ko \
     $(KERNEL_MODULES_OUT)/audio_wcd_core.ko \
     $(KERNEL_MODULES_OUT)/audio_apr.ko \
     $(KERNEL_MODULES_OUT)/audio_q6_notifier.ko \
