@@ -305,21 +305,12 @@ PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
 SDM660_DISABLE_MODULE := true
 TARGET_MOUNT_POINTS_SYMLINKS := false
-<<<<<<< HEAD
 
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
 PRODUCT_HOST_PACKAGES += \
         AWBTestApp
 endif
 
-=======
-
-ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
-PRODUCT_HOST_PACKAGES += \
-        AWBTestApp
-endif
-
->>>>>>> a0cfae8... msm8909go: Set required vendor properties for msm8909go
 ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
     # Enable vndk-sp Libraries
     PRODUCT_PACKAGES += vndk_package
@@ -342,8 +333,6 @@ WLAN_BRINGUP_NEW_SP := true
 DISP_BRINGUP_NEW_SP := true
 CAM_BRINGUP_NEW_SP := true
 SEC_USERSPACE_BRINGUP_NEW_SP := true
-<<<<<<< HEAD
-=======
 
 #Audio DLKM
 AUDIO_DLKM += audio_wcd_core.ko
@@ -360,7 +349,6 @@ AUDIO_DLKM += audio_analog_cdc.ko
 AUDIO_DLKM += audio_machine_int_msm8909.ko
 
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
->>>>>>> a0cfae8... msm8909go: Set required vendor properties for msm8909go
 
 ###################################################################################
 # This is the End of target.mk file.
