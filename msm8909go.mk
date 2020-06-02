@@ -25,6 +25,10 @@ ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
 TARGET_USES_NQ_NFC := false
+
+# Enable IPv6 tethering.
+ENABLE_RADVD := true
+
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
@@ -409,6 +413,9 @@ AUDIO_DLKM += audio_analog_cdc.ko
 AUDIO_DLKM += audio_machine_int_msm8909.ko
 
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
+
+# Add for volume service
+PRODUCT_COPY_FILES += device/qcom/msm8909go/volume.cfg:/system/etc/volume.cfg
 
 ###################################################################################
 # This is the End of target.mk file.

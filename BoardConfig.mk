@@ -17,6 +17,9 @@
 # Product-specific compile-time definitions.
 #
 
+# In our environment to temporarily turn off the error checks and allow any tool to be used
+export TEMPORARY_DISABLE_PATH_RESTRICTIONS = true
+
 ifeq ($(TARGET_ARCH),)
 TARGET_ARCH := arm
 endif
