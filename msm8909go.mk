@@ -306,6 +306,7 @@ endif
 # Add soft home, back and multitask keys
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=0
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
+PRODUCT_PROPERTY_OVERRIDES += vendor.rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
 SDM660_DISABLE_MODULE := true
 TARGET_MOUNT_POINTS_SYMLINKS := false
