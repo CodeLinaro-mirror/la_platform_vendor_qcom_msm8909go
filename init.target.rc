@@ -135,6 +135,9 @@ on charger
    start qcom-post-boot
    setprop sys.usb.configfs 1
 
+on property:sys.usb.configfs=1
+   setprop persist.sys.usb.configs diag,serial_cdev,rmnet,adb
+
 on boot
     start rmt_storage
     insmod /system/lib/modules/adsprpc.ko
