@@ -136,7 +136,10 @@ on charger
    setprop sys.usb.configfs 1
 
 on property:sys.usb.configfs=1
-   setprop persist.sys.usb.configs diag,serial_cdev,rmnet,adb
+   setprop persist.vendor.usb.configs diag,serial_cdev,rmnet,adb
+   setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+   setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
+   setprop persist.vendor.data.mode concurrent
 
 on boot
     start rmt_storage
