@@ -3,7 +3,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 TARGET_HAS_LOW_RAM := true
 
 TARGET_USES_IMS := true
-TARGET_USES_AOSP_FOR_AUDIO := true
+TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 TARGET_USES_HWC2 := true
@@ -132,7 +132,7 @@ PRODUCT_PACKAGES += libGLES_android
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8909/msm8909.mk
-USE_CUSTOM_AUDIO_POLICY := 0
+USE_CUSTOM_AUDIO_POLICY := 1
 USE_LIB_PROCESS_GROUP := true
 
 #PRODUCT_BOOT_JARS += tcmiface
