@@ -45,6 +45,8 @@ TARGET_ROARING_LIONUS := true
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
 
+TARGET_SUPPORTS_FEATURE_PHONE := true
+
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
 ENABLE_VENDOR_IMAGE := true
