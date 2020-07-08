@@ -52,7 +52,9 @@ ifeq ($(ENABLE_VENDOR_IMAGE), true)
 TARGET_USES_QTIC := false
 endif
 
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 TARGET_USES_QTIC_EXTENSION := true
+endif
 #for android_filesystem_config.h
 PRODUCT_PACKAGES += \
     fs_config_files
@@ -73,12 +75,21 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
 
 # media_profiles and media_codecs xmls for msm8909go
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_COPY_FILES += device/qcom/msm8909go/media/media_profiles_8909.xml:system/etc/media_profiles.xml \
                       device/qcom/msm8909go/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
+else
+PRODUCT_COPY_FILES += device/qcom/msm8909go/media/media_profiles_8905.xml:system/etc/media_profiles.xml \
+                      device/qcom/msm8909go/media/media_profiles_8905.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
+                      device/qcom/msm8909go/media/media_codecs_8905.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+                      device/qcom/msm8909go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
+                      device/qcom/msm8909go/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+                      device/qcom/msm8909go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
+endif
 #Vendor property overrides
 #Rank OMX SW codecs lower than OMX HW codecs
 PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank.sw-audio=1
@@ -100,11 +111,25 @@ PRODUCT_PROPERTY_OVERRIDES += \
        persist.radio.multisim.config=ssss \
        persist.vendor.cne.override.memlimit=1
 
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := verify
+DONT_UNCOMPRESS_PRIV_APPS_DEXS := true
+endif
+
+
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+$(call inherit-product, frameworks/native/build/phone-hdpi-512-dalvik-heap.mk)
+PRODUCT_PROPERTY_OVERRIDES += \
+       dalvik.vm.usejit=false \
+       dalvik.vm.usejitprofiles=false
+else
 PRODUCT_PROPERTY_OVERRIDES += \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=8m \
        dalvik.vm.heaptargetutilization=0.75 \
-       dalvik.vm.heapmaxfree=8m \
+       dalvik.vm.heapmaxfree=8m
+endif
 
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.sdm.support_writeback=0
@@ -195,9 +220,11 @@ PRODUCT_PACKAGES += \
        wificond \
        wifilogd
 
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 # MIDI feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.midi.xml:system/etc/permissions/android.software.midi.xml
+endif
 
 #ANT+ stack
 PRODUCT_PACKAGES += \
@@ -283,8 +310,13 @@ endif
 
 $(call inherit-product-if-exists, frameworks/base/data/sounds/AudioPackageGo.mk)
 
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 # Inherit Go default properties, sets is-low-ram-device flag etc.
 $(call inherit-product, build/target/product/go_defaults.mk)
+else
+# Inherit Go default properties, sets is-low-ram-device flag etc. for 512MB
+$(call inherit-product, build/target/product/go_defaults_512.mk)
+endif
 
 PRODUCT_PROPERTY_OVERRIDES += dalvik.vm.foreground-heap-growth-multiplier=2.0
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
@@ -312,7 +344,12 @@ PRODUCT_PACKAGES += \
 endif
 
 # Add soft home, back and multitask keys
+ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
+else
+PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=0
+endif
+
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 PRODUCT_PROPERTY_OVERRIDES += vendor.rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
@@ -369,3 +406,7 @@ PRODUCT_PACKAGES += $(AUDIO_DLKM)
 ###################################################################################
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
 ###################################################################################
+
+ifeq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
+PRODUCT_PROPERTY_OVERRIDES += vendor.display.comp_mask=15
+endif
