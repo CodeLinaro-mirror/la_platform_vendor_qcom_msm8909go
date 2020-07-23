@@ -78,7 +78,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1 \
-    vendor.mediacodec.binder.size=1
+    vendor.mediacodec.binder.size=5
 
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.radio.multisim.config=ssss \
