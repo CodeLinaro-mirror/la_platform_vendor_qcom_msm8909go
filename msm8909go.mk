@@ -279,6 +279,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
+# Enable 8905 keypad
+PRODUCT_COPY_FILES += \
+    device/qcom/$(TARGET_PRODUCT)/matrix_keypad.kl:system/usr/keylayout/matrix_keypad.kl
+
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
 
