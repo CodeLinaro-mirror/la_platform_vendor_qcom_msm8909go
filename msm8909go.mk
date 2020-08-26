@@ -1,8 +1,8 @@
 ALLOW_MISSING_DEPENDENCIES := true
 #Go variant flag
 TARGET_HAS_LOW_RAM := true
-WLAN_TARGET_HAS_LOW_RAM := true
 
+TARGET_USES_IMS := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
@@ -18,10 +18,26 @@ TARGET_NOT_SUPPORT_VULKAN :=true
 ifeq ($(TARGET_USES_AOSP),true)
 TARGET_USES_QTIC := false
 else
-TARGET_USES_NQ_NFC := true
+TARGET_USES_NQ_NFC := false
 TARGET_USES_QTIC := true
 -include $(QCPATH)/common/config/qtic-config.mk
 endif
+
+ifneq ($(wildcard kernel/msm-3.18),)
+    TARGET_KERNEL_VERSION := 3.18
+    $(warning "Build with 3.18 kernel.")
+else ifneq ($(wildcard kernel/msm-4.9),)
+    TARGET_KERNEL_VERSION := 4.9
+    $(warning "Build with 4.9 kernel")
+else
+    $(warning "Unknown kernel")
+endif
+
+# Kernel modules install path
+KERNEL_MODULES_INSTALL := dlkm
+KERNEL_MODULES_OUT := out/target/product/$(PRODUCT_NAME)/$(KERNEL_MODULES_INSTALL)/lib/modules
+
+TARGET_ROARING_LIONUS := true
 
 DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8909go/overlay-go
 
@@ -63,6 +79,10 @@ PRODUCT_COPY_FILES += device/qcom/msm8909go/media/media_profiles_8909.xml:system
                       device/qcom/msm8909go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
+#Vendor property overrides
+#Rank OMX SW codecs lower than OMX HW codecs
+PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank.sw-audio=1
+PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank=0
 endif
 
 
@@ -74,7 +94,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.vidc.disable.split.mode=1 \
-    vendor.mediacodec.binder.size=1
+    vendor.mediacodec.binder.size=5
 
 PRODUCT_PROPERTY_OVERRIDES += \
        persist.radio.multisim.config=ssss \
@@ -112,9 +132,10 @@ PRODUCT_PACKAGES += libGLES_android
 
 # Audio configuration file
 -include $(TOPDIR)hardware/qcom/audio/configs/msm8909/msm8909.mk
+USE_CUSTOM_AUDIO_POLICY := 1
+USE_LIB_PROCESS_GROUP := true
 
-
-PRODUCT_BOOT_JARS += tcmiface
+#PRODUCT_BOOT_JARS += tcmiface
 #PRODUCT_BOOT_JARS += qcmediaplayer
 
 # QTI extended functionality of android telephony.
@@ -123,7 +144,7 @@ PRODUCT_PACKAGES += telephony-ext
 PRODUCT_BOOT_JARS += telephony-ext
 
 ifneq ($(strip $(QCPATH)),)
-PRODUCT_BOOT_JARS += oem-services
+#PRODUCT_BOOT_JARS += oem-services
 #PRODUCT_BOOT_JARS += com.qti.dpmframework
 #PRODUCT_BOOT_JARS += dpmapi
 #PRODUCT_BOOT_JARS += com.qti.location.sdk
@@ -228,6 +249,9 @@ PRODUCT_LOCALES := en_US
 PRODUCT_COPY_FILES += \
     device/qcom/msm8909go/sensors/hals.conf:vendor/etc/sensors/hals.conf
 
+# Enable telephony ims feature
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
 
 #Boot control HAL test app
 PRODUCT_PACKAGES_DEBUG += bootctl
@@ -290,13 +314,54 @@ endif
 # Add soft home, back and multitask keys
 PRODUCT_PROPERTY_OVERRIDES += qemu.hw.mainkeys=1
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/libril-qc-qmi-1.so
+PRODUCT_PROPERTY_OVERRIDES += vendor.rild.libpath=/vendor/lib/libril-qc-qmi-1.so
 
 SDM660_DISABLE_MODULE := true
+TARGET_MOUNT_POINTS_SYMLINKS := false
 
-# Enable extra vendor libs
-ENABLE_EXTRA_VENDOR_LIBS := true
-PRODUCT_PACKAGES += vendor-extra-libs
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+PRODUCT_HOST_PACKAGES += \
+        AWBTestApp
+endif
 
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 4.9)
+    # Enable vndk-sp Libraries
+    PRODUCT_PACKAGES += vndk_package
+    PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
+    TARGET_USES_MKE2FS := true
+    #$(call inherit-product, build/make/target/product/product_launched_with_p.mk)
+endif
+
+ifeq ($(strip $(TARGET_KERNEL_VERSION)), 3.18)
+    # Enable extra vendor libs
+    ENABLE_EXTRA_VENDOR_LIBS := true
+    #PRODUCT_PACKAGES += vendor-extra-libs
+    $(call inherit-product, build/make/target/product/product_launched_with_o_mr1.mk)
+endif
+
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+
+# For bringup
+WLAN_BRINGUP_NEW_SP := true
+DISP_BRINGUP_NEW_SP := true
+CAM_BRINGUP_NEW_SP := true
+SEC_USERSPACE_BRINGUP_NEW_SP := true
+
+#Audio DLKM
+AUDIO_DLKM += audio_wcd_core.ko
+AUDIO_DLKM += audio_stub.ko
+AUDIO_DLKM += audio_q6_notifier.ko
+AUDIO_DLKM += audio_mbhc.ko
+AUDIO_DLKM += audio_apr.ko
+AUDIO_DLKM += audio_adsp_loader.ko
+AUDIO_DLKM += audio_q6.ko
+AUDIO_DLKM += audio_platform.ko
+AUDIO_DLKM += audio_wcd9xxx.ko
+AUDIO_DLKM += audio_digital_cdc.ko
+AUDIO_DLKM += audio_analog_cdc.ko
+AUDIO_DLKM += audio_machine_int_msm8909.ko
+
+PRODUCT_PACKAGES += $(AUDIO_DLKM)
 
 ###################################################################################
 # This is the End of target.mk file.
