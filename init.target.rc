@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2014, The Linux Foundation. All rights reserved.
+# Copyright (c) 2013-2014, 2020, The Linux Foundation. All rights reserved.
 #
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are
@@ -30,6 +30,7 @@
 import init.carrier.rc
 
 on early-init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules audio_apr audio_adsp_loader audio_q6_notifier audio_q6 audio_platform audio_wcd9xxx audio_wcd_core audio_mbhc audio_stub audio_digital_cdc audio_analog_cdc audio_machine_int_msm8909
     mkdir /system 0777 root root
     symlink /data/tombstones /tombstones
 
@@ -50,6 +51,7 @@ on fs
 
     wait /dev/block/bootdevice/by-name/modem
     mount vfat /dev/block/bootdevice/by-name/modem /vendor/firmware_mnt ro context=u:object_r:firmware_file:s0,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337
+    chown audioserver /sys/kernel/boot_adsp/boot
     #write /sys/kernel/boot_adsp/boot 1
 
     wait /dev/block/bootdevice/by-name/oem
@@ -131,12 +133,25 @@ on charger
    chmod 0664 /sys/class/power_supply/bms/current_now
    chmod 0664 /sys/class/power_supply/bms/voltage_ocv
    start vm_bms
-   load_all_props
    start qcom-post-boot
+   setprop sys.usb.configfs 1
+
+on property:sys.usb.configfs=1
+   setprop persist.vendor.usb.configs diag,serial_cdev,rmnet,adb
+   setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+   setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
+   setprop persist.vendor.data.mode concurrent
 
 on boot
     start rmt_storage
     insmod /system/lib/modules/adsprpc.ko
+
+# USB configuration
+    setprop vendor.usb.rndis.func.name "rndis"
+    setprop vendor.usb.rmnet.func.name "rmnet_bam"
+    setprop vendor.usb.rmnet.inst.name "rmnet_bam_dmux"
+    setprop vendor.usb.dpl.inst.name "dpl_bam_dmux"
+    setprop sys.usb.configfs 1
 
 service wcnss-service /system/vendor/bin/wcnss_service
     class main
