@@ -35,9 +35,9 @@ endif
 #----------------------------------------------------------------------
 ifeq ($(KERNEL_DEFCONFIG),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
-      KERNEL_DEFCONFIG := msm8909-perf_defconfig
+      KERNEL_DEFCONFIG := vendor/msm8909go-perf_defconfig
     else
-      KERNEL_DEFCONFIG := msm8909_defconfig
+      KERNEL_DEFCONFIG := vendor/msm8909go_defconfig
     endif
 endif
 
