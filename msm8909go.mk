@@ -232,6 +232,8 @@ libantradio \
 antradio_app
 
 # Display/Gralloc
+# Disable below modules for building to save Memory.
+# android.hardware.memtrack@1.0-service
 PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service \
@@ -239,7 +241,6 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
     android.hardware.light@2.0-impl \
     android.hardware.light@2.0-service \
     android.hardware.configstore@1.0-service \
@@ -287,8 +288,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES_DEBUG += bootctl
 
 #Healthd packages
+# Disable below modules for building to save Memory.
+# android.hardware.health@2.0-service
 PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
-                    android.hardware.health@2.0-service \
                     libhealthd.msm
 #Supports verity
 PRODUCT_SUPPORTS_VERITY := true
