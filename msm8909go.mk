@@ -291,8 +291,12 @@ PRODUCT_PACKAGES_DEBUG += bootctl
 # android.hardware.health@2.0-service
 PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
                     libhealthd.msm
-#Supports verity
-PRODUCT_SUPPORTS_VERITY := true
+# Disable boot signer
+PRODUCT_SUPPORTS_BOOT_SIGNER := false
+BOARD_ENABLE_FOTA_KAI := true
+
+# Disable verity
+PRODUCT_SUPPORTS_VERITY := false
 
 # Power
 PRODUCT_PACKAGES += \
