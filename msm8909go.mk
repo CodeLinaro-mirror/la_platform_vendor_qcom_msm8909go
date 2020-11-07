@@ -243,8 +243,7 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0-impl \
     android.hardware.light@2.0-impl \
     android.hardware.light@2.0-service \
-    android.hardware.configstore@1.0-service \
-    android.hardware.broadcastradio@1.0-impl
+    android.hardware.configstore@1.0-service
 
 ifeq ($(TARGET_HAS_LOW_RAM),true)
 TARGET_EXCLUDES_DISPLAY_PP := true
@@ -292,8 +291,12 @@ PRODUCT_PACKAGES_DEBUG += bootctl
 # android.hardware.health@2.0-service
 PRODUCT_PACKAGES += android.hardware.health@2.0-impl \
                     libhealthd.msm
-#Supports verity
-PRODUCT_SUPPORTS_VERITY := true
+# Disable boot signer
+PRODUCT_SUPPORTS_BOOT_SIGNER := false
+BOARD_ENABLE_FOTA_KAI := true
+
+# Disable verity
+PRODUCT_SUPPORTS_VERITY := false
 
 # Power
 PRODUCT_PACKAGES += \
