@@ -243,7 +243,8 @@ PRODUCT_PACKAGES += \
     android.hardware.memtrack@1.0-impl \
     android.hardware.light@2.0-impl \
     android.hardware.light@2.0-service \
-    android.hardware.configstore@1.0-service
+    android.hardware.configstore@1.0-service \
+    android.hardware.broadcastradio@1.0-impl
 
 ifeq ($(TARGET_HAS_LOW_RAM),true)
 TARGET_EXCLUDES_DISPLAY_PP := true
