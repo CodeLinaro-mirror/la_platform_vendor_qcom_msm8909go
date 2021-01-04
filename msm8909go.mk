@@ -199,7 +199,9 @@ PRODUCT_PACKAGES += \
     libqcomvoiceprocessing
 
 #OEM Services library
-PRODUCT_PACKAGES += oem-services
+# Disable below modules for building to save Memory.
+# oem-services
+#PRODUCT_PACKAGES += oem-services
 PRODUCT_PACKAGES += libsubsystem_control
 PRODUCT_PACKAGES += libSubSystemShutdown
 
@@ -226,8 +228,9 @@ PRODUCT_COPY_FILES += \
 endif
 
 #ANT+ stack
+# Disable below modules for building to save Memory.
+# AntHalService
 PRODUCT_PACKAGES += \
-AntHalService \
 libantradio \
 antradio_app
 
