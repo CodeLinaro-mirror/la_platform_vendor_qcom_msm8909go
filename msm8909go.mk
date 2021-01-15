@@ -15,6 +15,8 @@ ifeq ($(TARGET_USES_QCOM_BSP), true)
 # Add QC Video Enhancements flag
 endif #TARGET_USES_QCOM_BSP
 
+KAI_OPTIMIZATION_FOR_AUDIO := true
+
 #For targets which donot support vulkan
 TARGET_NOT_SUPPORT_VULKAN :=true
 TARGET_SYSTEM_PROP := device/qcom/msm8909go/system.prop
