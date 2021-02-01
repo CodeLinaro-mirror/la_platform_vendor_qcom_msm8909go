@@ -166,8 +166,10 @@ USE_LIB_PROCESS_GROUP := true
 
 # QTI extended functionality of android telephony.
 # Required for MSIM manual provisioning and other related features.
-PRODUCT_PACKAGES += telephony-ext
-PRODUCT_BOOT_JARS += telephony-ext
+# Disable below modules for building to save Memory.
+# telephony-ext
+#PRODUCT_PACKAGES += telephony-ext
+#PRODUCT_BOOT_JARS += telephony-ext
 
 ifneq ($(strip $(QCPATH)),)
 #PRODUCT_BOOT_JARS += oem-services
