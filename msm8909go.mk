@@ -83,14 +83,12 @@ PRODUCT_PACKAGES += android.hardware.camera.provider@2.4-service
 
 # media_profiles and media_codecs xmls for msm8909go
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
-ifneq ($(TARGET_SUPPORTS_FEATURE_PHONE), true)
 PRODUCT_COPY_FILES += device/qcom/msm8909go/media/media_profiles_8909.xml:system/etc/media_profiles.xml \
                       device/qcom/msm8909go/media/media_profiles_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor.xml \
                       device/qcom/msm8909go/media/media_codecs_performance_8909.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
                       device/qcom/msm8909go/media/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
-endif
 #Vendor property overrides
 #Rank OMX SW codecs lower than OMX HW codecs
 PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.omx_default_rank.sw-audio=1
